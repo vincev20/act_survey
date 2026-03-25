@@ -32,8 +32,23 @@
   min-width: 320px;
 }
 
+.results-table--horizontal-values {
+  min-width: 640px;
+  table-layout: fixed;
+}
+
 .results-table-wrap--compact {
   max-width: 420px;
+}
+
+.results-table--horizontal-values th,
+.results-table--horizontal-values td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.results-table--horizontal-values td {
+  font-weight: 700;
 }
 
 .results-table th {

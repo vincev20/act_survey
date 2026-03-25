@@ -32,14 +32,14 @@ function getCodeForItem(setIndex, itemIndex) {
 
 function createCodeSummary() {
   return {
-    BT: { code: "BT", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0 },
-    BS: { code: "BS", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0 },
-    BG: { code: "BG", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0 },
-    BO: { code: "BO", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0 },
-    PG: { code: "PG", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0 },
-    PS: { code: "PS", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0 },
-    PT: { code: "PT", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0 },
-    PO: { code: "PO", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0 }
+    BT: { code: "BT", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0, total: 0 },
+    BS: { code: "BS", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0, total: 0 },
+    BG: { code: "BG", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0, total: 0 },
+    BO: { code: "BO", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0, total: 0 },
+    PG: { code: "PG", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0, total: 0 },
+    PS: { code: "PS", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0, total: 0 },
+    PT: { code: "PT", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0, total: 0 },
+    PO: { code: "PO", rank1: 0, rank2: 0, rank3: 0, rank4: 0, score: 0, total: 0 }
   };
 }
 
@@ -75,6 +75,7 @@ export function tabulateResults(questions, answers, strings) {
       const code = getCodeForItem(setIndex, itemIndex);
       if (codeSummaryMap[code]) {
         codeSummaryMap[code][`rank${rank}`] += 1;
+        codeSummaryMap[code].total += rank;
       }
     });
   });
@@ -126,11 +127,11 @@ export function tabulateResults(questions, answers, strings) {
   const codeSummary = Object.values(codeSummaryMap)
     .map((item) => {
       const score = (item.rank1 * 4) + (item.rank2 * 3) + (item.rank3 * 2) + (item.rank4 * 1);
-      return { ...item, score };
+      return { ...item, score, total: item.total };
     })
     .sort((left, right) => {
-      if (right.score !== left.score) {
-        return right.score - left.score;
+      if (left.total !== right.total) {
+        return left.total - right.total;
       }
 
       return left.code.localeCompare(right.code);

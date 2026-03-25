@@ -20,6 +20,7 @@
   "col_score": "Weighted Score",
   "code_summary_label": "Code Summary",
   "simple_values_label": "Simple Code Values",
+  "simple_values_horizontal_label": "Simple Code Values Horizontal",
   "patterns_label": "Patterns",
   "restart_btn": "Retake Assessment",
   "err_load": "Unable to load the assessment content. Please refresh or serve this project from a local web server.",

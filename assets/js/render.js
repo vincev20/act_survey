@@ -82,7 +82,7 @@ function buildResultsMarkup(results, strings) {
           <td>${item.rank2}</td>
           <td>${item.rank3}</td>
           <td>${item.rank4}</td>
-          <td>${item.score}</td>
+          <td>${item.total}</td>
         </tr>
       `;
     })
@@ -95,10 +95,22 @@ function buildResultsMarkup(results, strings) {
       return `
         <tr>
           <td>${item.code}</td>
-          <td>${item.score}</td>
+          <td>${item.total}</td>
         </tr>
       `;
     })
+    .join("");
+
+  const simpleCodeCells = simpleCodeOrder
+    .map((code) => results.codeSummary.find((item) => item.code === code))
+    .filter(Boolean);
+
+  const simpleHorizontalHeader = simpleCodeCells
+    .map((item) => `<th>${item.code}</th>`)
+    .join("");
+
+  const simpleHorizontalValues = simpleCodeCells
+    .map((item) => `<td>${item.total}</td>`)
     .join("");
 
   const patternItems = results.patterns.length
@@ -172,6 +184,23 @@ function buildResultsMarkup(results, strings) {
                 </thead>
                 <tbody>
                   ${simpleCodeRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="patterns-block">
+            <p class="eyebrow">${translate(strings, "simple_values_horizontal_label")}</p>
+            <div class="results-table-wrap">
+              <table class="results-table results-table--horizontal-values">
+                <thead>
+                  <tr>
+                    ${simpleHorizontalHeader}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    ${simpleHorizontalValues}
+                  </tr>
                 </tbody>
               </table>
             </div>

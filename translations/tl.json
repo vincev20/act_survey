@@ -20,6 +20,7 @@
   "col_score": "Weighted Score",
   "code_summary_label": "Buod ng Code",
   "simple_values_label": "Simpleng Mga Value ng Code",
+  "simple_values_horizontal_label": "Pahalang na Simpleng Mga Value ng Code",
   "patterns_label": "Mga Pattern",
   "restart_btn": "Ulitin ang Assessment",
   "err_load": "Hindi ma-load ang nilalaman ng assessment. Paki-refresh o patakbuhin ito mula sa isang local web server.",

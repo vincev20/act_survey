@@ -20,6 +20,7 @@
   "col_score": "النتيجة الموزونة",
   "code_summary_label": "ملخص الرموز",
   "simple_values_label": "قيم الرموز المبسطة",
+  "simple_values_horizontal_label": "قيم الرموز المبسطة أفقيا",
   "patterns_label": "الأنماط",
   "restart_btn": "إعادة التقييم",
   "err_load": "تعذر تحميل محتوى التقييم. يرجى إعادة التحميل أو تشغيل المشروع عبر خادم ويب محلي.",
